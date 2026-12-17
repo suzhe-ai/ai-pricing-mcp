@@ -1,6 +1,14 @@
 # @suzhe-ai/ai-pricing-mcp
 
+<a href="https://glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp/badge" alt="SuZhe AI Pricing & Status MCP server" />
+</a>
+
 Zero-dependency, read-only **Model Context Protocol (MCP)** server by [SuZhe AI](https://suzhe.ai/en/opensource) providing real-time 2026 AI subscription vs API cost comparisons, 15-minute live service health monitoring, and transparent catalog pricing directly inside **Claude Code**, **Cursor**, **Codex CLI**, and **Antigravity**.
+
+## Try & Inspect on Glama
+
+You can browse all exposed tools, verify the security and quality score, and test this server online with [MCP Inspector](https://glama.ai/mcp/inspector) via the [Glama MCP Server listing](https://glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp).
 
 ## Tools Included
 
