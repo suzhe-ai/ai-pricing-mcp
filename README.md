@@ -10,15 +10,30 @@ Zero-dependency, read-only **Model Context Protocol (MCP)** server by [SuZhe AI]
 
 ## Quick Start (Claude Code / Cursor / Codex / Antigravity)
 
+### Run directly with Node.js (zero dependencies, Node >= 18)
+
+```bash
+git clone https://github.com/suzhe-ai/ai-pricing-mcp.git
+cd ai-pricing-mcp
+npm test
+```
+
 ```json
 {
   "mcpServers": {
     "suzhe-ai-pricing": {
-      "command": "npx",
-      "args": ["-y", "@suzhe-ai/ai-pricing-mcp"]
+      "command": "node",
+      "args": ["/path/to/ai-pricing-mcp/bin/server.mjs"]
     }
   }
 }
+```
+
+### Run via Docker
+
+```bash
+docker build -t suzhe-ai-pricing-mcp .
+docker run -i --rm suzhe-ai-pricing-mcp
 ```
 
 ## Live Web Companions
@@ -27,6 +42,11 @@ Zero-dependency, read-only **Model Context Protocol (MCP)** server by [SuZhe AI]
 - [Live AI Service Status Radar](https://suzhe.ai/en/ai-status)
 - [AI Payment & Region Error 1-Second Fixer](https://suzhe.ai/en/ai-payment-fixer)
 - [Embeddable Calculator Widget for Blogs](https://suzhe.ai/embed/ai-cost-widget?lang=en)
+
+## Security & Privacy
+
+- 100% read-only HTTPS GET queries against public JSON endpoints (`suzhe.ai/ai-catalog.json` and `suzhe.ai/ai-status.json`).
+- Zero third-party npm dependencies, zero authentication tokens required, zero local disk writes.
 
 ## License
 
