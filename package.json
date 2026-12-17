@@ -1,0 +1,41 @@
+{
+  "name": "@suzhe-ai/ai-pricing-mcp",
+  "version": "1.0.0",
+  "description": "Read-only Model Context Protocol (MCP) server for real-time 2026 AI subscription vs API cost comparison, live OpenAI/Anthropic/Cursor/Gemini/Grok/Stripe status checks, and live catalog pricing from suzhe.ai.",
+  "type": "module",
+  "bin": {
+    "suzhe-ai-pricing-mcp": "./bin/server.mjs"
+  },
+  "main": "./bin/server.mjs",
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node ./bin/server.mjs",
+    "test": "node ./test/smoke.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-pricing",
+    "chatgpt",
+    "claude",
+    "gemini",
+    "veo3",
+    "codex",
+    "status-monitor",
+    "suzhe-ai"
+  ],
+  "author": "SuZhe AI (https://suzhe.ai)",
+  "license": "MIT",
+  "homepage": "https://suzhe.ai/en/opensource",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/suzhe-ai/ai-pricing-mcp.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
