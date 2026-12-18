@@ -1,5 +1,7 @@
 # @suzhe-ai/ai-pricing-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-suzhe-ai-ai-pricing-mcp-7e69c2b0/badge.svg)](https://www.tensorblock.co/mcp/servers/github-suzhe-ai-ai-pricing-mcp-7e69c2b0)
+
 <a href="https://glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp">
   <img width="380" height="200" src="https://glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp/badge" alt="SuZhe AI Pricing & Status MCP server" />
 </a>
