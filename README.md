@@ -10,13 +10,35 @@ Zero-dependency, read-only **Model Context Protocol (MCP)** server by [SuZhe AI]
 
 You can browse all exposed tools, verify the security and quality score, and test this server online with [MCP Inspector](https://glama.ai/mcp/inspector) via the [Glama MCP Server listing](https://glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp).
 
+## Zero-Install Remote Streamable HTTP (Fastest — No Node.js Needed)
+
+Connect directly to our public, read-only, zero-auth Streamable HTTP MCP endpoint (`https://suzhe.ai/mcp`, zero user logging):
+
+```bash
+claude mcp add --transport http suzhe-ai https://suzhe.ai/mcp
+```
+
+Or drop directly into `mcp.json` (Claude Code / Cursor / Windsurf / Antigravity):
+
+```json
+{
+  "mcpServers": {
+    "suzhe-ai": {
+      "type": "http",
+      "url": "https://suzhe.ai/mcp"
+    }
+  }
+}
+```
+
 ## Tools Included
 
-1. **`compare_ai_plans`** — Compare estimated monthly raw pay-as-you-go API token burn against official retail plans and live direct-to-account pricing (`daily`, `code`, `deep`, `video`).
+1. **`compare_ai_plans`** — Compare estimated monthly raw pay-as-you-go API token burn against official retail plans and live direct-to-account pricing across GPT-6.3 Astra, GPT-Live-1.2, Gemini Helium (`-40%` output tokens & 50% off Batch), Gemini 4 Carbon, and Claude 4.5.
 2. **`check_ai_service_status`** — Query live 15-minute status, latency (`ms`), and active incident summaries for OpenAI, Anthropic, Cursor, Google Gemini, xAI Grok, and Stripe (`https://suzhe.ai/ai-status.json`).
 3. **`get_live_ai_catalog`** — Query real-time Schema.org AI plan pricing and honest stock status (`https://suzhe.ai/ai-catalog.json`).
+4. **`diagnose_ai_payment_error`** *(available on `https://suzhe.ai/mcp`)* — Instant triage for Stripe `card_not_supported`, Google AI Pro eligibility errors, OpenAI SMS verification, and Codex CLI `429 / insufficient_quota`.
 
-## Quick Start (Claude Code / Cursor / Codex / Antigravity)
+## Quick Start (Local Stdio — Claude Code / Cursor / Codex / Antigravity)
 
 ### Run directly with Node.js (zero dependencies, Node >= 18)
 
@@ -46,9 +68,12 @@ docker run -i --rm suzhe-ai-pricing-mcp
 
 ## Live Web Companions
 
+- [Multi-Client `mcp.json` Config Generator (6 IDEs)](https://suzhe.ai/en/mcp-config-generator)
+- [Multi-Model Token Counter & API Bill Calculator](https://suzhe.ai/en/token-counter)
+- [Global 20-Region AI Availability & Payment Checker](https://suzhe.ai/en/ai-region-checker)
 - [2026 AI Subscription vs API Cost Calculator](https://suzhe.ai/en/ai-cost-calculator)
 - [Live AI Service Status Radar](https://suzhe.ai/en/ai-status)
-- [AI Payment & Region Error 1-Second Fixer](https://suzhe.ai/en/ai-payment-fixer)
+- [Open AI Pricing Benchmark Index (CC BY 4.0 JSON/CSV)](https://suzhe-ai.github.io/ai-pricing-index/)
 - [Embeddable Calculator Widget for Blogs](https://suzhe.ai/embed/ai-cost-widget?lang=en)
 
 ## Security & Privacy

@@ -1,7 +1,7 @@
 {
   "name": "@suzhe-ai/ai-pricing-mcp",
   "mcpName": "io.github.suzhe-ai/ai-pricing-mcp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Zero-dependency read-only Model Context Protocol (MCP) server for 2026-2027 AI subscription vs API break-even comparison, live OpenAI/Anthropic/Cursor/Gemini/Grok/Stripe status checks, and live catalog pricing from suzhe.ai.",
   "type": "module",
   "bin": {
