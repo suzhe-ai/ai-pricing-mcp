@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.suzhe-ai/ai-pricing-mcp",
-  "description": "Zero-dependency read-only MCP server for 2026-2027 AI subscription vs API break-even math, live 15-min OpenAI/Anthropic/Cursor/Gemini/Grok/Stripe status telemetry, and Stripe billing error diagnostics.",
+  "description": "Zero-auth read-only AI pricing vs API math, 15-min service status & Stripe/Codex error triage.",
   "repository": {
     "url": "https://github.com/suzhe-ai/ai-pricing-mcp",
     "source": "github"
@@ -11,16 +11,6 @@
     {
       "type": "streamable-http",
       "url": "https://suzhe.ai/mcp"
-    }
-  ],
-  "packages": [
-    {
-      "registryType": "npm",
-      "identifier": "@suzhe-ai/ai-pricing-mcp",
-      "version": "1.2.0",
-      "transport": {
-        "type": "stdio"
-      }
     }
   ]
 }
