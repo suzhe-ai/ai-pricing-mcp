@@ -1,8 +1,8 @@
 {
   "name": "@suzhe-ai/ai-pricing-mcp",
   "mcpName": "io.github.suzhe-ai/ai-pricing-mcp",
-  "version": "1.2.0",
-  "description": "Zero-dependency read-only Model Context Protocol (MCP) server for 2026-2027 AI subscription vs API break-even comparison, live OpenAI/Anthropic/Cursor/Gemini/Grok/Stripe status checks, and live catalog pricing from suzhe.ai.",
+  "version": "1.3.0",
+  "description": "Zero-dependency read-only Model Context Protocol (MCP) server for 2026-2027 AI subscription vs API break-even comparison (including ChatGPT Pro 50X), live 15-min status checks, live catalog pricing, and 10-code payment/429 triage from suzhe.ai.",
   "type": "module",
   "bin": {
     "suzhe-ai-pricing-mcp": "./bin/server.mjs"
@@ -27,6 +27,7 @@
     "model-context-protocol",
     "ai-pricing",
     "chatgpt",
+    "chatgpt-pro-50x",
     "gpt-live",
     "gemini-helium",
     "claude",
