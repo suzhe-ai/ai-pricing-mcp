@@ -1,16 +1,37 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.suzhe-ai/ai-pricing-mcp",
-  "description": "Zero-auth AI pricing vs API math (Pro 50X), 15-min status & 10-code payment/Codex 429 triage.",
+  "title": "SuZhe AI Pricing, Cache ROI, Live Status & 23-Error MCP",
+  "description": "Free zero-auth read-only remote HTTP MCP: 15-model AI pricing, cache ROI, status & 23 error codes.",
+  "websiteUrl": "https://suzhe.ai/en/mcp-config-generator",
   "repository": {
     "url": "https://github.com/suzhe-ai/ai-pricing-mcp",
     "source": "github"
   },
-  "version": "1.3.0",
+  "version": "1.4.0",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://suzhe.ai/mcp"
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "authentication": "none",
+      "readOnly": true,
+      "zeroAuth": true,
+      "wellKnownGlama": "https://suzhe.ai/.well-known/glama.json",
+      "wellKnownServerCard": "https://suzhe.ai/.well-known/mcp/server-card.json",
+      "tools": [
+        "compare_ai_plans",
+        "check_ai_service_status",
+        "get_live_ai_catalog",
+        "diagnose_ai_payment_error",
+        "calculate_context_cache_roi"
+      ],
+      "modelsCount": 15,
+      "errorCodesCount": 23,
+      "pricingRevision": "2026-12-20"
+    }
+  }
 }

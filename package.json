@@ -1,8 +1,8 @@
 {
   "name": "@suzhe-ai/ai-pricing-mcp",
   "mcpName": "io.github.suzhe-ai/ai-pricing-mcp",
-  "version": "1.3.0",
-  "description": "Zero-dependency read-only Model Context Protocol (MCP) server for 2026-2027 AI subscription vs API break-even comparison (including ChatGPT Pro 50X), live 15-min status checks, live catalog pricing, and 10-code payment/429 triage from suzhe.ai.",
+  "version": "1.4.0",
+  "description": "Free zero-auth read-only Model Context Protocol (MCP) server (remote Streamable HTTP + local stdio) for 2026-12-20 15-model AI pricing, context-cliff & prompt-cache ROI math, live 15-min status, catalog stock, and 23 error diagnostics from suzhe.ai.",
   "type": "module",
   "bin": {
     "suzhe-ai-pricing-mcp": "./bin/server.mjs"
@@ -25,21 +25,29 @@
   "keywords": [
     "mcp",
     "model-context-protocol",
+    "remote-mcp",
+    "streamable-http",
+    "zero-auth",
     "ai-pricing",
-    "chatgpt",
+    "gpt-6",
+    "gpt-6-3-astra",
     "chatgpt-pro-50x",
-    "gpt-live",
+    "claude-5",
+    "claude-fable",
+    "gemini-4",
     "gemini-helium",
-    "claude",
-    "gemini",
-    "veo3",
+    "grok-build",
+    "prompt-caching",
+    "context-cliff",
+    "error-codes",
     "codex",
+    "veo3",
     "status-monitor",
     "suzhe-ai"
   ],
   "author": "SuZhe AI (https://suzhe.ai)",
   "license": "MIT",
-  "homepage": "https://suzhe.ai/en/ai-cost-calculator",
+  "homepage": "https://suzhe.ai/en/mcp-config-generator",
   "repository": {
     "type": "git",
     "url": "https://github.com/suzhe-ai/ai-pricing-mcp.git"
