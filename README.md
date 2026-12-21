@@ -114,7 +114,13 @@ npm test
 }
 ```
 
-### Run via Docker
+### Run via Docker (GHCR Prebuilt or Local Build)
+
+```bash
+docker run -i --rm ghcr.io/suzhe-ai/ai-pricing-mcp:latest
+```
+
+Or build locally from source:
 
 ```bash
 docker build -t suzhe-ai-pricing-mcp .
@@ -133,6 +139,9 @@ docker run -i --rm suzhe-ai-pricing-mcp
 - [ChatGPT Pro 50X ($500/mo) Break-Even Benchmark](https://suzhe.ai/en/chatgpt-pro-50x)
 - [ReadTheDocs Open Documentation & MCP Guide](https://suzhe-ai-docs.readthedocs.io/en/latest/)
 - [Live 15-Minute AI Service Status Radar](https://suzhe.ai/en/ai-status)
+- [ChatGPT Plus / Pro Passwordless Direct Recharge (ZH)](https://suzhe.ai/gpt)
+- [ChatGPT Plus Solo Subscription & GPT-6.3 Astra Guide (EN)](https://suzhe.ai/en/chatgpt-plus)
+- [No-Credit-Card AI Subscription Activation Guide](https://suzhe.ai/no-credit-card-ai)
 
 ## Security & Privacy
 
