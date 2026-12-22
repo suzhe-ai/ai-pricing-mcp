@@ -37,8 +37,8 @@ jobs:
           push: true
           tags: |
             ghcr.io/suzhe-ai/ai-pricing-mcp:latest
-            ghcr.io/suzhe-ai/ai-pricing-mcp:1.4.0
+            ghcr.io/suzhe-ai/ai-pricing-mcp:1.5.0
           labels: |
             org.opencontainers.image.source=https://github.com/suzhe-ai/ai-pricing-mcp
-            org.opencontainers.image.description=Free zero-auth read-only MCP server for 15-model AI pricing, context-cliff & cache ROI math, live status, and 23 error diagnostics.
+            org.opencontainers.image.description=Free zero-auth read-only MCP server for 17-model AI pricing, context-cliff & cache ROI math, live status, and 27 error diagnostics.
             org.opencontainers.image.licenses=MIT

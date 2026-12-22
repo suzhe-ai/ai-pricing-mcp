@@ -19,20 +19,22 @@ const rootDir = path.resolve(__dirname, '..');
 const pkg = JSON.parse(readFileSync(path.join(rootDir, 'package.json'), 'utf8'));
 const srv = JSON.parse(readFileSync(path.join(rootDir, 'server.json'), 'utf8'));
 
-assert.equal(SERVER_VERSION, '1.4.0');
-assert.equal(pkg.version, '1.4.0');
-assert.equal(srv.version, '1.4.0');
+assert.equal(SERVER_VERSION, '1.5.0');
+assert.equal(pkg.version, '1.5.0');
+assert.equal(srv.version, '1.5.0');
 assert.ok(srv.description.length <= 100, `server.json description exceeds 100 chars: ${srv.description.length}`);
 assert.equal(srv.remotes[0].type, 'streamable-http');
 assert.equal(srv.remotes[0].url, 'https://suzhe.ai/mcp');
 assert.equal(TOOLS.length, 5);
-assert.equal(MODELS_DEC_2026.length, 15);
-assert.equal(ERROR_TYPES_ORDERED.length, 23);
+assert.equal(MODELS_DEC_2026.length, 17);
+assert.equal(ERROR_TYPES_ORDERED.length, 27);
 
 const calc = await handleToolCall('compare_ai_plans', { workload: 'code', daily_tasks: 120 });
-assert.equal(calc.pricing_revision, '2026-12-20');
+assert.equal(calc.pricing_revision, '2026-12-22');
 assert.equal(calc.workload, 'code');
-assert.equal(calc.models.length, 15);
+assert.equal(calc.models.length, 17);
+assert.ok(calc.models.some(m => m.id === 'claude-opus-5.6' && m.input_per_1m_usd === 4));
+assert.ok(calc.models.some(m => m.id === 'claude-sonnet-5.6' && m.input_per_1m_usd === 2));
 assert.equal(calc.gpt_6_3_272k_cliff_triggered, false);
 assert.ok(calc.estimated_raw_api_usd > 100);
 assert.ok(calc.estimated_savings_pct > 40);
@@ -81,6 +83,8 @@ assert.equal(roiHighHitGlobal.risk_flags.gpt_6_3_astra_272k_cliff, false);
 assert.equal(roiHighHitGlobal.risk_flags.claude_negative_cache_roi, false);
 assert.equal(roiHighHitGlobal.risk_flags.anthropic_us_geo_multiplier, 1.0);
 assert.ok(roiHighHitGlobal.monthly_30d_bills_usd.claude_sonnet_5_5.with_cache_usd < roiHighHitGlobal.monthly_30d_bills_usd.claude_sonnet_5_5.uncached_usd);
+assert.equal(roiHighHitGlobal.monthly_30d_bills_usd.claude_opus_5_6.uncached_usd, roiHighHitGlobal.monthly_30d_bills_usd.claude_opus_5_5.uncached_usd);
+assert.equal(roiHighHitGlobal.monthly_30d_bills_usd.claude_sonnet_5_6.uncached_usd, roiHighHitGlobal.monthly_30d_bills_usd.claude_sonnet_5_5.uncached_usd);
 assert.equal(
   roiHighHitGlobal.monthly_30d_bills_usd.gemini_helium_std.effective_output_million_tokens,
   Number((roiHighHitGlobal.inputs.monthly_output_million_tokens * 0.6).toFixed(3))
@@ -101,7 +105,7 @@ assert.equal(
 for (const key of ERROR_TYPES_ORDERED) {
   const byType = await handleToolCall('diagnose_ai_payment_error', { error_type: key });
   assert.equal(byType.error_type, key);
-  assert.equal(byType.total_supported_error_codes, 23);
+  assert.equal(byType.total_supported_error_codes, 27);
   assert.ok(byType.guide_url.startsWith('https://suzhe.ai/en/error-'));
   const classified = classifyErrorMessage(ERROR_KB[key].error_string);
   assert.equal(classified, key, `Verbatim classification mismatch for ${key}: got ${classified}`);
@@ -142,7 +146,7 @@ const stdioResp = await new Promise((resolve, reject) => {
 });
 
 assert.equal(stdioResp.length, 4);
-assert.equal(stdioResp[0].result.serverInfo.version, '1.4.0');
+assert.equal(stdioResp[0].result.serverInfo.version, '1.5.0');
 assert.equal(stdioResp[0].result.protocolVersion, '2025-03-26');
 assert.deepEqual(stdioResp[1].result, {});
 assert.equal(stdioResp[2].result.tools.length, 5);

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import readline from 'node:readline';
 
-export const SERVER_VERSION = '1.4.0';
+export const SERVER_VERSION = '1.5.0';
 
 export const SERVER_INFO = {
   name: 'io.github.suzhe-ai/ai-pricing-mcp',
@@ -88,6 +88,32 @@ export const MODELS_DEC_2026 = [
     out_mult: 1.00,
     sub_usd: 20.0,
     sub_name: 'ChatGPT Plus ($20/mo)'
+  },
+  {
+    id: 'claude-opus-5.6',
+    vendor: 'Anthropic',
+    name: 'Claude Opus 5.6 (AA v5.1: 65, Holiday 2x)',
+    in_per_1m: 4.00,
+    cached_in_per_1m: 0.40,
+    cache_write_mult: CLAUDE_CACHE_WRITE_MULT,
+    out_per_1m: 20.00,
+    us_geo_mult: ANTHROPIC_US_GEO_MULT,
+    out_mult: 1.00,
+    sub_usd: 100.0,
+    sub_name: 'Claude Pro ($20/mo) / Max 5X ($100/mo) — Holiday 2x (Dec 21–Jan 3)'
+  },
+  {
+    id: 'claude-sonnet-5.6',
+    vendor: 'Anthropic',
+    name: 'Claude Sonnet 5.6 (Mandatory Thinking, Free Tier Default)',
+    in_per_1m: 2.00,
+    cached_in_per_1m: 0.20,
+    cache_write_mult: CLAUDE_CACHE_WRITE_MULT,
+    out_per_1m: 10.00,
+    us_geo_mult: ANTHROPIC_US_GEO_MULT,
+    out_mult: 1.00,
+    sub_usd: 20.0,
+    sub_name: 'Claude Free (Default) / Pro ($20/mo) — Holiday 2x (Dec 21–Jan 3)'
   },
   {
     id: 'claude-fable-5.2',
@@ -623,6 +649,74 @@ export const ERROR_KB = {
     ],
     guide_url: 'https://suzhe.ai/en/error-grok-supergrok-upgrade-failed',
     region_checker: 'https://suzhe.ai/en/grok-subscription'
+  },
+  claude_56_effort_thinking_conflict: {
+    error_type: 'claude_56_effort_thinking_conflict',
+    error_string: 'HTTP 400 invalid_request_error: effort xhigh/max cannot be combined with thinking disabled on Claude 5.6',
+    platforms: ['Anthropic API', 'Claude Opus 5.6', 'Claude Sonnet 5.6', 'Claude Code CLI'],
+    root_causes: [
+      'Claude 5.6 API requests reject output_config.effort set to xhigh or max when thinking is set to {"type": "disabled"}',
+      'Legacy Claude 4.x/5.5 client presets send effort high/max alongside disabled thinking flags',
+      'Adaptive effort tuning in Claude Code / SDK conflicts with explicit thinking off overrides'
+    ],
+    fix_steps: [
+      'Remove thinking: {"type": "disabled"} when requesting output_config.effort = "xhigh" or "max", or enable adaptive thinking',
+      'If disabled thinking is strictly needed on Opus 5.6, lower output_config.effort to "low" or "medium"',
+      'Audit Claude 5.6 vs GPT-6.3 Astra token economics before raising effort on multi-turn agent loops'
+    ],
+    guide_url: 'https://suzhe.ai/en/error-claude-organization-disabled',
+    region_checker: 'https://suzhe-ai.github.io/ai-error-codes-reference/#claude-56-effort-thinking-conflict'
+  },
+  claude_56_sonnet_thinking_required: {
+    error_type: 'claude_56_sonnet_thinking_required',
+    error_string: 'HTTP 400 invalid_request_error: thinking type disabled is not supported on claude-sonnet-5-6',
+    platforms: ['Anthropic API', 'Claude Sonnet 5.6', 'Claude Code CLI'],
+    root_causes: [
+      'Claude Sonnet 5.6 enforces mandatory reasoning/thinking and rejects thinking: {"type": "disabled"} with HTTP 400',
+      'Existing Sonnet 4.5/5.5 wrappers pass disabled thinking to suppress reasoning tokens',
+      'Default Claude Code settings on Sonnet 5.6 also emit denser tool calls (~10% higher per-task spend at default effort)'
+    ],
+    fix_steps: [
+      'Remove thinking: {"type": "disabled"} from claude-sonnet-5-6 payloads and use adaptive thinking instead',
+      'Lower output_config.effort (e.g. "low" or "medium") to cap latency and tool-call token spend without disabling thinking',
+      'Compare fixed-rate Claude Pro/Max or ChatGPT Plus/Pro 10X/20X pools for heavy tool-calling loops'
+    ],
+    guide_url: 'https://suzhe.ai/en/error-claude-organization-disabled',
+    region_checker: 'https://suzhe-ai.github.io/ai-error-codes-reference/#claude-56-sonnet-thinking-required'
+  },
+  claude_56_effort_midturn_switch: {
+    error_type: 'claude_56_effort_midturn_switch',
+    error_string: 'HTTP 400 invalid_request_error: effort cannot change when thinking is disabled on this model / mid-turn output_config.effort switch',
+    platforms: ['Anthropic API', 'Claude Opus 5.6', 'Claude Sonnet 5.6', 'Claude Code CLI'],
+    root_causes: [
+      'Switching output_config.effort mid-conversation across multi-turn tool-use loops triggers HTTP 400 state mismatch',
+      'Hybrid orchestrators dynamically downgrade or upgrade effort per tool round inside a single Messages API thread',
+      'Prompt cache prefix alignment breaks when effort or thinking parameters drift between consecutive turns'
+    ],
+    fix_steps: [
+      'Pin output_config.effort to a single consistent value for the entire multi-turn tool-calling conversation',
+      'Start a fresh Messages API session (or summarize state) before changing effort tiers between planning and execution',
+      'Check cache_hit_rate (>= 21.74% breakeven) when splitting agent turns across separate effort levels'
+    ],
+    guide_url: 'https://suzhe.ai/en/error-claude-organization-disabled',
+    region_checker: 'https://suzhe-ai.github.io/ai-error-codes-reference/#claude-56-effort-midturn-switch'
+  },
+  claude_56_thinking_block_schema_failed: {
+    error_type: 'claude_56_thinking_block_schema_failed',
+    error_string: 'HTTP 400 schema_enforcement_failed: thinking block modified or deprecated nullable JSON schema keyword',
+    platforms: ['Anthropic API', 'Claude Opus 5.6', 'Claude Sonnet 5.6', 'Structured Outputs'],
+    root_causes: [
+      'Historical assistant thinking/redacted_thinking blocks were truncated, reordered, or edited in multi-turn message arrays',
+      'Strict JSON structured output validation returned schema_enforcement_failed or rejected legacy "nullable": true JSON Schema keywords',
+      'Client middleware stripped signature fields from thinking blocks before replaying tool-result turns'
+    ],
+    fix_steps: [
+      'Replay unmodified assistant thinking blocks verbatim (including signature metadata) across every multi-turn tool continuation',
+      'Replace legacy OpenAPI "nullable": true with standard JSON Schema type unions such as "type": ["string", "null"]',
+      'Validate JSON Schema constraints locally before dispatching strict structured-output requests to Claude 5.6'
+    ],
+    guide_url: 'https://suzhe.ai/en/error-claude-organization-disabled',
+    region_checker: 'https://suzhe-ai.github.io/ai-error-codes-reference/#claude-56-thinking-block-schema-failed'
   }
 };
 
@@ -631,7 +725,7 @@ export const ERROR_TYPES_ORDERED = Object.keys(ERROR_KB);
 export const TOOLS = [
   {
     name: 'compare_ai_plans',
-    description: 'Calculate December 20, 2026 monthly raw API cost vs official subscriptions across all 15 models: OpenAI GPT-6 (6.3 Astra with 272K 2x cliff, 6.2 Sol, 6.1 Terra, 6 Luna, GPT-Live-1.2), Anthropic Claude 5 (Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5), Google Gemini 4 (Carbon, Neon, Helium -40% output & 50% Batch, Jan 1 2027 Gemini 3.8 Flash 2x hike), and xAI Grok Build.',
+    description: 'Calculate December 22, 2026 monthly raw API cost vs official subscriptions across all 17 models: OpenAI GPT-6 (6.3 Astra with 272K 2x cliff, 6.2 Sol, 6.1 Terra, 6 Luna, GPT-Live-1.2), Anthropic Claude 5 (Opus 5.6, Sonnet 5.6, Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5), Google Gemini 4 (Carbon, Neon, Helium -40% output & 50% Batch, Jan 1 2027 Gemini 3.8 Flash 2x hike), and xAI Grok Build.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -693,25 +787,25 @@ export const TOOLS = [
   },
   {
     name: 'diagnose_ai_payment_error',
-    description: 'Diagnose all 23 verified AI subscription payment, Cloudflare 1020, region eligibility, phone verification, Veo 3, Grok, Claude, Cursor, and Codex 429 error codes with root causes and step-by-step remediation.',
+    description: 'Diagnose all 27 verified AI subscription payment, Claude 5.6 HTTP 400 (thinking/effort/schema_enforcement_failed), Cloudflare 1020, region eligibility, phone verification, Veo 3, Grok, and Codex 429 error codes with root causes and step-by-step remediation.',
     inputSchema: {
       type: 'object',
       properties: {
         error_type: {
           type: 'string',
           enum: ERROR_TYPES_ORDERED,
-          description: 'Exact error code key (23 supported) or paste verbatim text in error_message.'
+          description: 'Exact error code key (27 supported) or paste verbatim text in error_message.'
         },
         error_message: {
           type: 'string',
-          description: 'Optional verbatim error message to auto-classify across all 23 error codes.'
+          description: 'Optional verbatim error message to auto-classify across all 27 error codes.'
         }
       }
     }
   },
   {
     name: 'calculate_context_cache_roi',
-    description: 'Compute exact 30-day API bills and prompt-caching ROI across GPT-6.3 Astra (>272K 2x cliff), Claude Fable 5.2 / Opus 5.5 / Sonnet 5.5 (1.25x cache write 21.74% breakeven & 1.1x US inference_geo), Gemini 4 Helium Std/Batch (-40% output & 50% Batch), and Gemini 3.8 Flash 2027-01-01 2x hike.',
+    description: 'Compute exact 30-day API bills and prompt-caching ROI across GPT-6.3 Astra (>272K 2x cliff), Claude Opus 5.6 / Sonnet 5.6 / Fable 5.2 / Opus 5.5 / Sonnet 5.5 (1.25x cache write 21.74% breakeven & 1.1x US inference_geo), Gemini 4 Helium Std/Batch (-40% output & 50% Batch), and Gemini 3.8 Flash 2027-01-01 2x hike.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -774,6 +868,10 @@ export function classifyErrorMessage(raw) {
   if (msg.includes('1020') || msg.includes('access denied') || msg.includes('cloudflare')) return 'openai_1020';
   if (msg.includes('veo') || msg.includes('flow ai') || msg.includes('flow credits')) return 'gemini_veo3_credits_unavailable';
   if (msg.includes('credit balance is too low') || msg.includes('anthropic_api_key') || (msg.includes('claude') && (msg.includes('credit') || msg.includes('balance')))) return 'anthropic_credit_balance_low';
+  if (msg.includes('schema_enforcement_failed') || msg.includes('nullable') || (msg.includes('thinking') && msg.includes('modified'))) return 'claude_56_thinking_block_schema_failed';
+  if (msg.includes('effort cannot change') || msg.includes('mid-turn') || (msg.includes('output_config') && msg.includes('effort'))) return 'claude_56_effort_midturn_switch';
+  if ((msg.includes('sonnet-5-6') || msg.includes('sonnet 5.6')) && msg.includes('thinking') && msg.includes('disabled')) return 'claude_56_sonnet_thinking_required';
+  if ((msg.includes('xhigh') || msg.includes('max')) && msg.includes('thinking') && msg.includes('disabled')) return 'claude_56_effort_thinking_conflict';
   if (msg.includes('automatic review')) return 'claude_account_disabled';
   if (msg.includes('organization') && msg.includes('disabled')) return 'claude_disabled';
   if (msg.includes('phone number not supported') || msg.includes('voip number cannot be used') || (msg.includes('claude') && (msg.includes('phone') || msg.includes('voip') || msg.includes('sms')))) return 'claude_phone_not_supported';
@@ -886,7 +984,7 @@ export function computeContextCacheRoi(args = {}) {
   }
 
   return {
-    pricing_revision: '2026-12-20',
+    pricing_revision: '2026-12-22',
     inputs: {
       avg_input_tokens: avgIn,
       avg_output_tokens: avgOut,
@@ -913,6 +1011,18 @@ export function computeContextCacheRoi(args = {}) {
         with_cache_usd: astraCached,
         cache_savings_usd: round2(astraUncached - astraCached),
         cliff_2x_applied: cliffTriggered
+      },
+      claude_opus_5_6: {
+        uncached_usd: opusUncached,
+        with_cache_usd: opusCached,
+        net_cache_savings_usd: round2(opusUncached - opusCached),
+        negative_cache_roi: claudeNegativeRoi
+      },
+      claude_sonnet_5_6: {
+        uncached_usd: sonnetUncached,
+        with_cache_usd: sonnetCached,
+        net_cache_savings_usd: round2(sonnetUncached - sonnetCached),
+        negative_cache_roi: claudeNegativeRoi
       },
       claude_fable_5_2: {
         uncached_usd: fableUncached,
@@ -1009,7 +1119,7 @@ export async function handleToolCall(name, args = {}) {
     });
 
     return {
-      pricing_revision: '2026-12-20',
+      pricing_revision: '2026-12-22',
       workload,
       daily_tasks: tasks,
       input_tokens: inTok,
