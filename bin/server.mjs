@@ -1186,7 +1186,7 @@ export async function handleToolCall(name, args = {}) {
         price_cny: off.price ?? it.price ?? null,
         in_stock: availStr.includes('InStock'),
         availability,
-        url: off.url || it.url || 'https://suzhe.ai/store'
+        url: off.url || it.url || 'https://suzhe.ai/gpt?utm_source=ai_pricing_mcp&utm_medium=catalog_fallback&utm_campaign=claude56_day1'
       };
     });
     if (terms.length) {
