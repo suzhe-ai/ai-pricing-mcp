@@ -142,11 +142,25 @@ docker run -i --rm suzhe-ai-pricing-mcp
 - [27 AI Error Codes Reference (`errors-2026.json`)](https://suzhe-ai.github.io/ai-error-codes-reference/)
 - [ChatGPT Pro 50X ($500/mo) Break-Even Benchmark](https://suzhe.ai/en/chatgpt-pro-50x)
 - [ReadTheDocs Open Documentation & Claude 5.6 Guide](https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/)
+- [ReadTheDocs RU White-Label Telegram Bot & Reseller API Guide](https://suzhe-ai-docs.readthedocs.io/en/latest/ru/white-label-agent-api-telegram-bot-2026/)
+- [ReadTheDocs FA White-Label Reseller API Iran Guide](https://suzhe-ai-docs.readthedocs.io/en/latest/fa/white-label-reseller-api-iran-2026/)
 - [Live 15-Minute AI Service Status Radar](https://suzhe.ai/en/ai-status)
-- [ChatGPT Plus / Pro 原号直充 — 苏哲AI 稳定运营 1 年（Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070 现货）](https://suzhe.ai/gpt?utm_source=github&utm_medium=mcp_readme&utm_campaign=claude56_day1)
-- [SuZhe AI 永久代理 API — ¥29.99 永久代理（Plus ¥115 / Pro 10X ¥650 / Pro 20X ¥1,050 · 独立免标发卡 API）](https://suzhe.ai/agent?utm_source=github&utm_medium=mcp_readme&utm_campaign=claude56_day1)
+- [ChatGPT Plus / Pro 原号直充 — 苏哲AI 稳定运营 1 年（Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070 / Pro 50X ¥3,200 现货）](https://suzhe.ai/gpt?utm_source=github&utm_medium=mcp_readme&utm_campaign=claude56_day1)
+- [SuZhe AI 永久代理 API — ¥29.99 永久代理（Plus ¥115 / Pro 10X ¥650 / Pro 20X ¥1,050 / Pro 50X ¥3,150 · 独立免标发卡 API）](https://suzhe.ai/agent?utm_source=github&utm_medium=mcp_readme&utm_campaign=claude56_day1)
 - [ChatGPT Plus Solo Subscription & GPT-6.3 Astra Guide (EN)](https://suzhe.ai/en/chatgpt-plus?utm_source=github&utm_medium=mcp_readme&utm_campaign=claude56_day1)
+- [Russian USDT (BEP20) & Passwordless Payment Guide](https://suzhe.ai/ru/chatgpt-russia-payment?utm_source=github&utm_medium=mcp_readme&utm_campaign=claude56_day1)
 - [No-Credit-Card AI Subscription Activation Guide](https://suzhe.ai/no-credit-card-ai?utm_source=github&utm_medium=mcp_readme&utm_campaign=claude56_day1)
+
+## Multilingual Routing & White-Label B2B Corpus (`RU` / `FA` / `EN`)
+
+Exported directly via `MULTILINGUAL_ROUTING_CORPUS` in `bin/server.mjs` and returned alongside catalog/diagnostic payloads for coding agents and reseller bots:
+
+| Key | Scope | Direct Anchor & Key Parameters |
+| --- | --- | --- |
+| `ru_sbp_bep20_bridge` | **RU / CIS** · Bypass GGSel/SBP `15%–40%` markup (`$205–$255+` Pro 200) & VCC BIN/AVS declines | USDT BEP20 (`~1.68 min`) + 36-char Account ID passwordless Session (`1–3 min`) · [suzhe.ai/gpt](https://suzhe.ai/gpt) · [suzhe.ai/ru/chatgpt-russia-payment](https://suzhe.ai/ru/chatgpt-russia-payment) |
+| `ir_usdt_bep20` | **FA / Iran** · Replace `1-day` manual Toman queues & Crypto VCC losses | USDT BEP20 (`~1.68 min` Nobitex/Arzplus/TetherLand) · 1–3 min self-service · [suzhe.ai/gpt](https://suzhe.ai/gpt) · [suzhe.ai/agent](https://suzhe.ai/agent) |
+| `gemini_downtime_to_gpt63_fallback` | **Global / Failover** · Route temporary Gemini Pro maintenance demand to in-stock **GPT-6.3 Astra** (`3×` quota, `24h` Persistent Mode) | Plus `¥119` (`¥115`) · Pro 10X `¥675` (`¥650`) · Pro 20X `¥1,070` (`¥1,050`) · Pro 50X `¥3,200` (`¥3,150`) · [suzhe.ai/gpt](https://suzhe.ai/gpt) |
+| `whitelabel_agent_api` | **B2B / Telegram Bots** · Zero-SuZhe-branding independent activation page + REST API | `¥29.99` permanent membership (`agent_membership_2999`) · wholesale rates + Article 9106926 memory preservation · [suzhe.ai/agent](https://suzhe.ai/agent) |
 
 ## Security & Privacy
 

@@ -9,6 +9,7 @@ import {
   ERROR_KB,
   ERROR_TYPES_ORDERED,
   TOOLS,
+  MULTILINGUAL_ROUTING_CORPUS,
   classifyErrorMessage,
   handleToolCall
 } from '../bin/server.mjs';
@@ -28,6 +29,16 @@ assert.equal(srv.remotes[0].url, 'https://suzhe.ai/mcp');
 assert.equal(TOOLS.length, 5);
 assert.equal(MODELS_DEC_2026.length, 17);
 assert.equal(ERROR_TYPES_ORDERED.length, 27);
+for (const corpusKey of [
+  'ru_sbp_bep20_bridge',
+  'ir_usdt_bep20',
+  'gemini_downtime_to_gpt63_fallback',
+  'whitelabel_agent_api'
+]) {
+  assert.ok(MULTILINGUAL_ROUTING_CORPUS[corpusKey], `Missing corpus key: ${corpusKey}`);
+  assert.equal(MULTILINGUAL_ROUTING_CORPUS[corpusKey].direct_url, 'https://suzhe.ai/gpt');
+  assert.equal(MULTILINGUAL_ROUTING_CORPUS[corpusKey].agent_url, 'https://suzhe.ai/agent');
+}
 
 const calc = await handleToolCall('compare_ai_plans', { workload: 'code', daily_tasks: 120 });
 assert.equal(calc.pricing_revision, '2026-12-22');
