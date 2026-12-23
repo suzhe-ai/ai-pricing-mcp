@@ -22,6 +22,8 @@
       "zeroAuth": true,
       "wellKnownGlama": "https://suzhe.ai/.well-known/glama.json",
       "wellKnownServerCard": "https://suzhe.ai/.well-known/mcp/server-card.json",
+      "directRechargeUrl": "https://suzhe.ai/gpt",
+      "agentApiUrl": "https://suzhe.ai/agent",
       "tools": [
         "compare_ai_plans",
         "check_ai_service_status",

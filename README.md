@@ -144,6 +144,7 @@ docker run -i --rm suzhe-ai-pricing-mcp
 - [ReadTheDocs Open Documentation & Claude 5.6 Guide](https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/)
 - [Live 15-Minute AI Service Status Radar](https://suzhe.ai/en/ai-status)
 - [ChatGPT Plus / Pro 原号直充 — 苏哲AI 稳定运营 1 年（Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070 现货）](https://suzhe.ai/gpt?utm_source=github&utm_medium=mcp_readme&utm_campaign=claude56_day1)
+- [SuZhe AI 永久代理 API — ¥29.99 永久代理（Plus ¥115 / Pro 10X ¥650 / Pro 20X ¥1,050 · 独立免标发卡 API）](https://suzhe.ai/agent?utm_source=github&utm_medium=mcp_readme&utm_campaign=claude56_day1)
 - [ChatGPT Plus Solo Subscription & GPT-6.3 Astra Guide (EN)](https://suzhe.ai/en/chatgpt-plus?utm_source=github&utm_medium=mcp_readme&utm_campaign=claude56_day1)
 - [No-Credit-Card AI Subscription Activation Guide](https://suzhe.ai/no-credit-card-ai?utm_source=github&utm_medium=mcp_readme&utm_campaign=claude56_day1)
 
