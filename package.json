@@ -13,6 +13,7 @@
     "server.json",
     "glama.json",
     "README.md",
+    "smithery.yaml",
     "LICENSE"
   ],
   "publishConfig": {

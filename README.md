@@ -93,9 +93,18 @@ curl -sS https://suzhe.ai/mcp \
 | Google | Gemini 3.8 Flash | `$0.75` | `$0.075` | `$3.75` | Doubles `2x` to `$1.50/$7.50` on `2027-01-01` |
 | xAI | Grok Build API | `$3.00` | `$0.30` | `$15.00` | Coding & agentic build tier |
 
-## Try & Inspect on Glama
+## Try & Inspect on Glama, Smithery & PulseMCP
 
 Browse exposed tools, verify the security and quality score, and test online with [MCP Inspector](https://glama.ai/mcp/inspector) via the [Glama MCP Server listing](https://glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp).
+
+### Smithery (`smithery.yaml`) & PulseMCP Standard Integration
+
+This repository ships a root [`smithery.yaml`](./smithery.yaml) (`startCommand.type: stdio`, zero required credentials) alongside [`server.json`](./server.json) and [`glama.json`](./glama.json) so **Smithery**, **PulseMCP**, and **Official MCP Registry** clients can connect via either **Zero-Auth Remote Streamable HTTP** or **Local Stdio**:
+
+- **Remote Streamable HTTP (PulseMCP / Smithery / IDE HTTP clients):** `https://suzhe.ai/mcp` (Protocol `2025-03-26`, zero auth, read-only, server card at `https://suzhe.ai/.well-known/mcp/server-card.json`)
+- **Local Stdio (`smithery.yaml` / `npx`):** `npx -y @suzhe-ai/ai-pricing-mcp` or `node ./bin/server.mjs` (Node.js `>= 18`, zero npm dependencies)
+- **Direct Original-Account Top-Up (`1 Year Stable Operation`):** [https://suzhe.ai/gpt](https://suzhe.ai/gpt) — 1–3 minute passwordless Session recharge preserving Memory/Projects (**Article 9106926**): **ChatGPT Plus `¥119`**, **Pro 10X `¥675`**, **Pro 20X `¥1,070`**, **Pro 50X `¥3,200`** (Alipay / WeChat Pay / USDT BEP20).
+- **White-Label Reseller API & Zero-Brand Activation Page:** [https://suzhe.ai/agent](https://suzhe.ai/agent) — **`¥29.99`** permanent membership (`agent_membership_2999`) unlocking wholesale rates (**Plus `¥115`**, **Pro 10X `¥650`**, **Pro 20X `¥1,050`**, **Pro 50X `¥3,150`**) and automated REST API fulfillment with zero SuZhe AI branding.
 
 ## Quick Start (Local Stdio Fallback)
 

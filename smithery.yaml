@@ -1,0 +1,16 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      HTTPS_PROXY:
+        type: string
+        title: Optional HTTP Proxy URL
+        description: Optional outbound HTTP/HTTPS proxy URL for live suzhe.ai status and catalog queries (e.g. http://127.0.0.1:7890).
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['bin/server.mjs'],
+      env: config && config.HTTPS_PROXY ? { HTTPS_PROXY: config.HTTPS_PROXY } : {}
+    })
+  exampleConfig: {}
