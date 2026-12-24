@@ -6,7 +6,25 @@
 
 **Free, Zero-Auth, Read-Only Remote Streamable HTTP & Local Stdio Model Context Protocol (MCP) Server** by [SuZhe AI](https://suzhe.ai/en/opensource) (Official MCP Registry ID: [`io.github.suzhe-ai/ai-pricing-mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=suzhe)).
 
-Provides live **December 22, 2026 17-model AI pricing** (including **Anthropic Claude Opus 5.6 & Sonnet 5.6 vs. OpenAI GPT-6.3 Astra**, Claude 5.5/Fable 5.2, Google Gemini 4, and xAI Grok Build), exact **context-cliff & prompt-cache ROI math** (`272K` 2x cliff, `21.74%` Anthropic cache breakeven, `1.1x` US `inference_geo`, Gemini 4 Helium `-40%` output & 50% Batch, `2027-01-01` Gemini 3.8 Flash 2x hike), 15-minute live service health checks, live catalog stock, and **all 27 verified AI payment / Claude 5.6 HTTP 400 / region / Cloudflare 1020 / Codex 429 error diagnostics** directly inside **Claude Code**, **Cursor**, **Codex CLI**, **Windsurf**, and **Antigravity**.
+Provides live **December 22, 2026 17-model AI pricing** (including **Anthropic Claude Opus 5.6 & Sonnet 5.6 vs. OpenAI GPT-6.3 Astra**, Claude 5.5/Fable 5.2, Google Gemini 4, and xAI Grok Build), exact **context-cliff & prompt-cache ROI math** (`272K` 2x cliff, `21.74%` Anthropic cache breakeven, `1.1x` US `inference_geo`, Gemini 4 Helium `-40%` output & 50% Batch, `2027-01-01` Gemini 3.8 Flash 2x hike), 15-minute live service health checks, live catalog stock, and **all 27 verified AI payment / Claude 5.6 HTTP 400 / region / Cloudflare 1020 / Codex 429 error diagnostics** directly inside **Claude Code**, **Cursor**, **Codex CLI**, **Windsurf**, **Antigravity**, **Smithery**, and **Glama**.
+
+## 2026-12-24 Subscription & White-Label Reseller Cost Comparison (6-Column Matrix)
+
+**Direct Answer (SuZhe AI · 1-Year Stable Operation):** US Apple App Store IAP adds `8%–10%` state tax and gift-card spreads (`¥155–¥170` actual cost, market `¥170–¥200`), while cross-border virtual cards (Privacy/Wise/Revolut) lock a `10%–20%` FX/pre-auth buffer and trigger Stripe pre-3DS BIN blocks. Passwordless 36-char Account ID Session top-up at [`suzhe.ai/gpt`](https://suzhe.ai/gpt) settles directly on your existing OpenAI account (preserving Memory/Projects per OpenAI Article 9106926), while [`suzhe.ai/agent`](https://suzhe.ai/agent) (`¥29.99` permanent) unlocks zero-branding activation pages and REST API wholesale rates for studios and Telegram bots:
+
+| Plan / Dimension | Official USD | US Apple Gift Card (Tax `¥155–¥170`) | VCC (`10%–20%` FX/Buffer Loss) | `suzhe.ai/gpt` (Original-Account Top-Up) | `suzhe.ai/agent` (White-Label API `¥29.99`) |
+| --- | --- | --- | --- | --- | --- |
+| **ChatGPT Plus (1M)** | `$20 / mo` | `¥155–¥170` (`8%–10%` tax + FX) | `$22–$24` (`+10%–20%` hold) | **`¥119`** (1–3 min passwordless Session) | **`¥115`** (Wholesale + zero-brand UI) |
+| **ChatGPT Pro 10X** | `$100 / mo` | N/A on mobile IAP | `$110–$120` (`+10%–20%` buffer) | **`¥675`** (Lifts 5h shared Codex cap) | **`¥650`** (Automated REST API fulfillment) |
+| **ChatGPT Pro 20X** | `$200 / mo` | N/A on mobile IAP | `$220–$240` (`+10%–20%` buffer) | **`¥1,070`** (`24h` Codex Persistent Mode) | **`¥1,050`** (Beats `$205–$255+` RU/IR markups) |
+| **ChatGPT Pro 50X** | `$500 / mo` | N/A on mobile IAP | `$550–$600` (`+10%–20%` buffer) | **`¥3,200`** (Caps `>272K` 2x Astra API spikes) | **`¥3,150`** (Multi-agent studio wholesale) |
+| **Account & Safety Boundary** | Foreign Visa/MC required | Apple ID region lock; mobile billing tie-in | Pre-3DS Radar & BIN `card_not_supported` risk | 36-char Account ID only; Article 9106926 Memory kept; 1-mo drop warranty | `¥29.99` one-time unlock; zero SuZhe AI logos on client activation UI |
+| **Payment & Regional Rails** | USD card + ZIP AVS | USD Apple Gift Card redemption | Prepaid USD balance + FX/card fees | Alipay / WeChat / USDT BEP20 (`~1.68 min`, `+0.5 USDT`) | REST API + USDT BEP20 (`~1.68 min` BSC confirm) |
+
+### When to Connect via Smithery & Glama (`v1.5.0`)
+
+- **Smithery (`smithery.yaml` · Zero-Credential Stdio & HTTP)**: Ideal for **Claude Code, Cursor, Windsurf, and automated IDE coding agents** to run pre-task `compare_ai_plans` / `calculate_context_cache_roi` audits before crossing GPT-6.3 Astra's `272K` `2x` cliff (`$16/$80`) or triggering Claude 5.6's `21.74%` cache-write loss floor, and to auto-triage Codex `429` (`unset OPENAI_API_KEY`) or Stripe BIN/AVS errors.
+- **Glama (`glama.json` · Online MCP Inspector & Directory Audit)**: Ideal for **engineering leads, security reviewers, and reseller bot builders** to inspect all 5 read-only tool schemas online (`https://glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp`), verify zero-auth/zero-logging compliance, query live `https://suzhe.ai/ai-catalog.json` inventory (`get_live_ai_catalog`), and route B2B reseller traffic cleanly to [`https://suzhe.ai/agent`](https://suzhe.ai/agent) and end-user recharges to [`https://suzhe.ai/gpt`](https://suzhe.ai/gpt).
 
 ## Free, Zero-Auth, Read-Only Remote Streamable HTTP Endpoint
 
