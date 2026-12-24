@@ -165,6 +165,23 @@ const rpcRoi = JSON.parse(stdioResp[3].result.content[0].text);
 assert.equal(rpcRoi.risk_flags.gpt_6_3_astra_272k_cliff, true);
 assert.equal(rpcRoi.risk_flags.claude_negative_cache_roi, true);
 
+const expectedGptUrl = 'https://suzhe.ai/gpt?utm_source=mcp&utm_medium=tool_output';
+const expectedAgentUrl = 'https://suzhe.ai/agent?utm_source=mcp&utm_medium=tool_output';
+const diagSample = await handleToolCall('diagnose_ai_payment_error', { error_type: 'openai_3ds_failed' });
+for (const [toolName, payload] of [
+  ['compare_ai_plans', cliffPlans],
+  ['calculate_context_cache_roi', roiLowHit],
+  ['diagnose_ai_payment_error', diagSample]
+]) {
+  assert.equal(payload.capped_subscription_url, expectedGptUrl, `${toolName} missing capped_subscription_url`);
+  assert.equal(payload.whitelabel_agent_api_url, expectedAgentUrl, `${toolName} missing whitelabel_agent_api_url`);
+  assert.ok(payload.guidance_summary.includes(expectedGptUrl), `${toolName} guidance_summary missing /gpt`);
+  assert.ok(payload.guidance_summary.includes(expectedAgentUrl), `${toolName} guidance_summary missing /agent`);
+  const serialized = JSON.stringify(payload);
+  assert.ok(!serialized.includes('/gift'), `${toolName} must not contain /gift`);
+  assert.ok(!serialized.includes('/store'), `${toolName} must not contain /store`);
+}
+
 console.log('MCP_TEST_OK:', JSON.stringify({
   version: SERVER_VERSION,
   tools: TOOLS.length,
