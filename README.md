@@ -4,13 +4,13 @@
   <img width="380" height="200" src="https://glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp/badge" alt="SuZhe AI Pricing & Status MCP server" />
 </a>
 
-**Free, Zero-Auth, Read-Only Remote Streamable HTTP & Local Stdio Model Context Protocol (MCP) Server** by [SuZhe AI](https://suzhe.ai/en/opensource) (Official MCP Registry ID: [`io.github.suzhe-ai/ai-pricing-mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=suzhe)).
+**Free, Zero-Auth, Read-Only Remote Streamable HTTP & Local Stdio Model Context Protocol (MCP) Server** by [SuZhe AI](https://suzhe.ai/en/opensource) — merged into **[`public-apis/public-apis#10672`](https://github.com/public-apis/public-apis/pull/10672) (`506k★`, cumulative `631.6k★` merged open-source endorsements)** and listed on the Official MCP Registry ([`io.github.suzhe-ai/ai-pricing-mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=suzhe)).
 
 Provides live **December 22, 2026 17-model AI pricing** (including **Anthropic Claude Opus 5.6 & Sonnet 5.6 vs. OpenAI GPT-6.3 Astra**, Claude 5.5/Fable 5.2, Google Gemini 4, and xAI Grok Build), exact **context-cliff & prompt-cache ROI math** (`272K` 2x cliff, `21.74%` Anthropic cache breakeven, `1.1x` US `inference_geo`, Gemini 4 Helium `-40%` output & 50% Batch, `2027-01-01` Gemini 3.8 Flash 2x hike), 15-minute live service health checks, live catalog stock, and **all 27 verified AI payment / Claude 5.6 HTTP 400 / region / Cloudflare 1020 / Codex 429 error diagnostics** directly inside **Claude Code**, **Cursor**, **Codex CLI**, **Windsurf**, **Antigravity**, **Smithery**, and **Glama**.
 
-## 2026-12-24 Subscription & White-Label Reseller Cost Comparison (6-Column Matrix)
+## 2026-12-26 Subscription & White-Label Reseller Cost Comparison (6-Column Matrix)
 
-**Direct Answer (SuZhe AI · 1-Year Stable Operation):** US Apple App Store IAP adds `8%–10%` state tax and gift-card spreads (`¥155–¥170` actual cost, market `¥170–¥200`), while cross-border virtual cards (Privacy/Wise/Revolut) lock a `10%–20%` FX/pre-auth buffer and trigger Stripe pre-3DS BIN blocks. Passwordless 36-char Account ID Session top-up at [`suzhe.ai/gpt`](https://suzhe.ai/gpt) settles directly on your existing OpenAI account (preserving Memory/Projects per OpenAI Article 9106926), while [`suzhe.ai/agent`](https://suzhe.ai/agent) (`¥29.99` permanent) unlocks zero-branding activation pages and REST API wholesale rates for studios and Telegram bots:
+**Direct Answer (SuZhe AI · 1-Year Stable Operation · `public-apis#10672` `506k★` / `631.6k★` Open-Source Backed):** US Apple App Store IAP adds `8%–10%` state tax and gift-card spreads (`¥155–¥170` actual cost, market `¥170–¥200`), while cross-border prepaid/virtual cards lock a `10%–20%` FX/pre-auth buffer and trigger Stripe pre-3DS BIN blocks. Passwordless 36-char Account ID Session activation at [`suzhe.ai/gpt`](https://suzhe.ai/gpt) (cardless guide: [`suzhe.ai/no-credit-card-ai`](https://suzhe.ai/no-credit-card-ai)) settles directly on your existing OpenAI account (preserving Memory/Projects per OpenAI Article 9106926), while [`suzhe.ai/agent`](https://suzhe.ai/agent) (`¥29.99` permanent) unlocks zero-branding activation pages and REST API wholesale rates for studios and Telegram bots. **USDT BEP20 Anti-Expiry Rule:** Always select `BSC (BEP20 · 0x...)` (never TRC20) and add a **`+0.5 USDT` withdrawal fee buffer** on your exchange so net on-chain settlement completes in `~1.68 min` without invoice timeout:
 
 | Plan / Dimension | Official USD | US Apple Gift Card (Tax `¥155–¥170`) | VCC (`10%–20%` FX/Buffer Loss) | `suzhe.ai/gpt` (Original-Account Top-Up) | `suzhe.ai/agent` (White-Label API `¥29.99`) |
 | --- | --- | --- | --- | --- | --- |
@@ -35,7 +35,11 @@ No API keys, no OAuth login, no Node.js install, and zero user logging. Point an
 | **Remote Streamable HTTP MCP Endpoint** | `https://suzhe.ai/mcp` |
 | **Well-Known MCP Server Card** | `https://suzhe.ai/.well-known/mcp/server-card.json` |
 | **Well-Known Glama Connector Metadata** | `https://suzhe.ai/.well-known/glama.json` |
+| **RFC 9728 Read-Only OAuth Discovery** | `https://suzhe.ai/.well-known/oauth-protected-resource` |
 | **Official MCP Registry Listing** | `https://registry.modelcontextprotocol.io/v0/servers?search=suzhe` |
+| **`public-apis` Official Listing (`506k★`)** | `https://github.com/public-apis/public-apis/pull/10672` |
+| **RU СБП → USDT BEP20 (`+0.5 USDT`) Mirror** | `https://telegra.ph/Oplata-ChatGPT-Plus-i-Pro-10X20X50X-iz-Rossii-2026-SBP--USDT-BEP20-05-USDT-bufer-Article-9106926-i-White-Label-API-agent-12-26` |
+| **EN / Iran Toman → USDT BEP20 (`+0.5 USDT`) Mirror** | `https://telegra.ph/Iran--Cardless-ChatGPT-PlusPro-Activation-2026-Toman--Nobitex--USDT-BEP20-05-USDT-Buffer-No-Virtual-SIM--White-Label-API-agent-12-26` |
 
 ### Claude Code (One-Line Install)
 
