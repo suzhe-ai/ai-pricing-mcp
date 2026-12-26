@@ -2,7 +2,7 @@
   "name": "@suzhe-ai/ai-pricing-mcp",
   "mcpName": "io.github.suzhe-ai/ai-pricing-mcp",
   "version": "1.5.0",
-  "description": "Free zero-auth read-only Model Context Protocol (MCP) server (remote Streamable HTTP + local stdio) for 2026-12-22 17-model AI pricing (incl. Claude Opus 5.6 / Sonnet 5.6 vs GPT-6.3 Astra), context-cliff & prompt-cache ROI math, live 15-min status, catalog stock, and 27 error diagnostics from suzhe.ai (/gpt & /agent).",
+  "description": "Free zero-auth read-only Model Context Protocol (MCP) server (remote Streamable HTTP + local stdio) for 2026-12-22 17-model AI pricing (incl. Claude Opus 5.6 / Sonnet 5.6 vs GPT-6.3 Astra), context-cliff & prompt-cache ROI math, live 15-min status, catalog stock, and 28 error diagnostics from suzhe.ai (/gpt & /agent).",
   "type": "module",
   "bin": {
     "suzhe-ai-pricing-mcp": "./bin/server.mjs"

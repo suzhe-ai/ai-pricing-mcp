@@ -28,7 +28,7 @@ assert.equal(srv.remotes[0].type, 'streamable-http');
 assert.equal(srv.remotes[0].url, 'https://suzhe.ai/mcp');
 assert.equal(TOOLS.length, 5);
 assert.equal(MODELS_DEC_2026.length, 17);
-assert.equal(ERROR_TYPES_ORDERED.length, 27);
+assert.equal(ERROR_TYPES_ORDERED.length, 28);
 for (const corpusKey of [
   'ru_sbp_bep20_bridge',
   'ir_usdt_bep20',
@@ -116,11 +116,20 @@ assert.equal(
 for (const key of ERROR_TYPES_ORDERED) {
   const byType = await handleToolCall('diagnose_ai_payment_error', { error_type: key });
   assert.equal(byType.error_type, key);
-  assert.equal(byType.total_supported_error_codes, 27);
+  assert.equal(byType.total_supported_error_codes, 28);
   assert.ok(byType.guide_url.startsWith('https://suzhe.ai/en/error-'));
   const classified = classifyErrorMessage(ERROR_KB[key].error_string);
   assert.equal(classified, key, `Verbatim classification mismatch for ${key}: got ${classified}`);
 }
+
+assert.equal(classifyErrorMessage('DeepSeek HTTP 529 overloaded'), 'provider_overloaded_529');
+assert.equal(classifyErrorMessage('HTTP 503 Service Unavailable'), 'provider_overloaded_529');
+assert.equal(classifyErrorMessage('overloaded_error from upstream'), 'provider_overloaded_529');
+const diag529 = await handleToolCall('diagnose_ai_payment_error', { error_message: 'DeepSeek HTTP 529 overloaded' });
+assert.equal(diag529.error_type, 'provider_overloaded_529');
+assert.ok(diag529.fix_steps.some(s => s.includes('Exponential Backoff + Jitter')));
+assert.ok(diag529.fix_steps.some(s => s.includes('GPT-6.3 Astra') && s.includes('Gemini 4 Helium')));
+assert.ok(diag529.fix_steps.some(s => s.includes('https://suzhe.ai/gpt') && s.includes('https://suzhe.ai/agent')));
 
 const stdioResp = await new Promise((resolve, reject) => {
   const child = spawn(process.execPath, [path.join(rootDir, 'bin/server.mjs')], { stdio: ['pipe', 'pipe', 'pipe'] });

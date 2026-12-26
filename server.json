@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.suzhe-ai/ai-pricing-mcp",
-  "title": "SuZhe AI Pricing, Cache ROI, Live Status & 27-Error MCP",
-  "description": "Free zero-auth read-only MCP: 17-model pricing (Claude 5.6 vs Astra), cache ROI & 27 error codes.",
+  "title": "SuZhe AI Pricing, Cache ROI, Live Status & 28-Error MCP",
+  "description": "Free zero-auth read-only MCP: 17-model pricing (Claude 5.6 vs Astra), cache ROI & 28 error codes.",
   "websiteUrl": "https://suzhe.ai/en/mcp-config-generator",
   "repository": {
     "url": "https://github.com/suzhe-ai/ai-pricing-mcp",
@@ -32,7 +32,7 @@
         "calculate_context_cache_roi"
       ],
       "modelsCount": 17,
-      "errorCodesCount": 27,
+      "errorCodesCount": 28,
       "pricingRevision": "2026-12-22"
     }
   }

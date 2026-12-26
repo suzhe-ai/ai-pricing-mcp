@@ -717,6 +717,23 @@ export const ERROR_KB = {
     ],
     guide_url: 'https://suzhe.ai/en/error-claude-organization-disabled',
     region_checker: 'https://suzhe-ai.github.io/ai-error-codes-reference/#claude-56-thinking-block-schema-failed'
+  },
+  provider_overloaded_529: {
+    error_type: 'provider_overloaded_529',
+    error_string: 'HTTP 529 overloaded_error / HTTP 503 Service Unavailable (DeepSeek / upstream inference congestion)',
+    platforms: ['DeepSeek API', 'Anthropic Claude API', 'OpenAI / Multi-Provider Fallback'],
+    root_causes: [
+      'Upstream inference cluster saturation returning HTTP 529 overloaded_error or HTTP 503 Service Unavailable (common on DeepSeek API and peak Claude windows)',
+      'Tight synchronous client retries without Exponential Backoff + Jitter amplify queue contention and prolong outage recovery',
+      'Single-vendor API dependency lacks automated cross-provider failover to flat-rate GPT-6.3 Astra or Gemini 4 Helium pools'
+    ],
+    fix_steps: [
+      'Apply Exponential Backoff + Jitter (delay = min(30, base * 2^attempt) * (0.5 + Math.random() * 0.5)) and honor Retry-After headers instead of tight retry loops',
+      'Check live multi-vendor telemetry at https://suzhe.ai/en/ai-status (or https://suzhe.ai/ai-status.json) to separate global provider congestion from local network issues',
+      'Fail over interactive coding loops to GPT-6.3 Astra 3x quota pool / 24h Codex Persistent Mode (ChatGPT Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070 / Pro 50X ¥3,200 via https://suzhe.ai/gpt) or white-label API (https://suzhe.ai/agent, ¥29.99), and offload async batch jobs to Gemini 4 Helium ($0.75/$3.75 Batch, -40% output)'
+    ],
+    guide_url: 'https://suzhe.ai/en/error-codex-rate-limit-429',
+    region_checker: 'https://suzhe.ai/en/ai-status'
   }
 };
 
@@ -826,18 +843,18 @@ export const TOOLS = [
   },
   {
     name: 'diagnose_ai_payment_error',
-    description: 'Diagnose all 27 verified AI subscription payment, Claude 5.6 HTTP 400 (thinking/effort/schema_enforcement_failed), Cloudflare 1020, region eligibility, phone verification, Veo 3, Grok, and Codex 429 error codes with root causes and step-by-step remediation.',
+    description: 'Diagnose all 28 verified AI subscription payment, DeepSeek/upstream HTTP 529/503 overloaded, Claude 5.6 HTTP 400 (thinking/effort/schema_enforcement_failed), Cloudflare 1020, region eligibility, phone verification, Veo 3, Grok, and Codex 429 error codes with root causes and step-by-step remediation.',
     inputSchema: {
       type: 'object',
       properties: {
         error_type: {
           type: 'string',
           enum: ERROR_TYPES_ORDERED,
-          description: 'Exact error code key (27 supported) or paste verbatim text in error_message.'
+          description: 'Exact error code key (28 supported) or paste verbatim text in error_message.'
         },
         error_message: {
           type: 'string',
-          description: 'Optional verbatim error message to auto-classify across all 27 error codes.'
+          description: 'Optional verbatim error message to auto-classify across all 28 error codes.'
         }
       }
     }
@@ -931,6 +948,7 @@ export function classifyErrorMessage(raw) {
   if (msg.includes('phone') || msg.includes('sms') || msg.includes('verification') || msg.includes('voip')) return 'openai_phone_verification';
   if (msg.includes('unusual') || msg.includes("couldn't authenticate") || msg.includes('authenticate')) return 'chatgpt_unusual_activity';
   if (msg.includes('429') || msg.includes('quota') || msg.includes('codex') || msg.includes('rate')) return 'codex_429';
+  if (msg.includes('529') || msg.includes('overloaded') || msg.includes('service unavailable') || msg.includes('503') || msg.includes('deepseek')) return 'provider_overloaded_529';
   return 'card_not_supported';
 }
 

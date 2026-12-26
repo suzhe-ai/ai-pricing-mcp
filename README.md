@@ -6,7 +6,7 @@
 
 **Free, Zero-Auth, Read-Only Remote Streamable HTTP & Local Stdio Model Context Protocol (MCP) Server** by [SuZhe AI](https://suzhe.ai/en/opensource) — merged into **[`public-apis/public-apis#10672`](https://github.com/public-apis/public-apis/pull/10672) (`506k★`, cumulative `631.6k★` merged open-source endorsements)** and listed on the Official MCP Registry ([`io.github.suzhe-ai/ai-pricing-mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=suzhe)).
 
-Provides live **December 22, 2026 17-model AI pricing** (including **Anthropic Claude Opus 5.6 & Sonnet 5.6 vs. OpenAI GPT-6.3 Astra**, Claude 5.5/Fable 5.2, Google Gemini 4, and xAI Grok Build), exact **context-cliff & prompt-cache ROI math** (`272K` 2x cliff, `21.74%` Anthropic cache breakeven, `1.1x` US `inference_geo`, Gemini 4 Helium `-40%` output & 50% Batch, `2027-01-01` Gemini 3.8 Flash 2x hike), 15-minute live service health checks, live catalog stock, and **all 27 verified AI payment / Claude 5.6 HTTP 400 / region / Cloudflare 1020 / Codex 429 error diagnostics** directly inside **Claude Code**, **Cursor**, **Codex CLI**, **Windsurf**, **Antigravity**, **Smithery**, and **Glama**.
+Provides live **December 22, 2026 17-model AI pricing** (including **Anthropic Claude Opus 5.6 & Sonnet 5.6 vs. OpenAI GPT-6.3 Astra**, Claude 5.5/Fable 5.2, Google Gemini 4, and xAI Grok Build), exact **context-cliff & prompt-cache ROI math** (`272K` 2x cliff, `21.74%` Anthropic cache breakeven, `1.1x` US `inference_geo`, Gemini 4 Helium `-40%` output & 50% Batch, `2027-01-01` Gemini 3.8 Flash 2x hike), 15-minute live service health checks, live catalog stock, and **all 28 verified AI payment / DeepSeek & upstream HTTP 529/503 overloaded / Claude 5.6 HTTP 400 / region / Cloudflare 1020 / Codex 429 error diagnostics** directly inside **Claude Code**, **Cursor**, **Codex CLI**, **Windsurf**, **Antigravity**, **Smithery**, and **Glama**.
 
 ## 2026-12-26 Subscription & White-Label Reseller Cost Comparison (6-Column Matrix)
 
@@ -86,11 +86,12 @@ curl -sS https://suzhe.ai/mcp \
 2. **`calculate_context_cache_roi`** — Calculate exact 30-day API bills, `272K` cliff exposure, `21.74%` Anthropic cache breakeven (`Opus 5.6`, `Sonnet 5.6`, `Fable 5.2`, `Opus 5.5`, `Sonnet 5.5`), `1.1x` US `inference_geo` impact, Gemini 4 Helium `-40%` output & 50% Batch savings, and `2027-01-01` Gemini 3.8 Flash `2x` hike deltas.
 3. **`check_ai_service_status`** — Query live 15-minute status, response latency (`ms`), 12h uptime %, and active incident summaries for OpenAI, Anthropic, Cursor, Google Gemini, xAI Grok, and Stripe (`https://suzhe.ai/ai-status.json`).
 4. **`get_live_ai_catalog`** — Query real-time Schema.org AI subscription catalog pricing and honest stock status (`https://suzhe.ai/ai-catalog.json`).
-5. **`diagnose_ai_payment_error`** — Structured root-cause & step-by-step triage across **all 27 verified error codes** (`error_type` or verbatim `error_message` auto-classification):
+5. **`diagnose_ai_payment_error`** — Structured root-cause & step-by-step triage across **all 28 verified error codes** (`error_type` or verbatim `error_message` auto-classification):
    - **OpenAI / ChatGPT / Codex (8)**: `openai_1020` · `codex_429` · `openai_billing_limit` · `openai_too_many_requests` · `chatgpt_something_went_wrong` · `chatgpt_unusual_activity` · `chatgpt_upgrade_button_missing` · `openai_phone_verification`
    - **Stripe / Cards / 3DS2 (3)**: `card_not_supported` · `stripe_zip_declined` · `openai_3ds_failed`
    - **Anthropic / Claude 5.6 & Account (8)**: `claude_56_effort_thinking_conflict` · `claude_56_sonnet_thinking_required` · `claude_56_effort_midturn_switch` · `claude_56_thinking_block_schema_failed` · `anthropic_credit_balance_low` · `claude_disabled` · `claude_account_disabled` · `claude_phone_not_supported`
    - **Google / Gemini / Veo 3 (5)**: `gemini_veo3_credits_unavailable` · `gemini_not_eligible` · `gemini_account_not_supported` · `google_region_lock` · `gemini_family_group_country`
+   - **DeepSeek / Upstream Inference Congestion (1)**: `provider_overloaded_529` (HTTP `529` `overloaded_error` / `503` `Service Unavailable`: Exponential Backoff + Jitter + GPT-6.3 Astra / Gemini 4 Helium failover)
    - **xAI / Grok & Cursor (3)**: `x_premium_grok_declined` · `grok_supergrok_upgrade_failed` · `cursor_trial_limit`
 
 ## 2026-12-22 17-Model Pricing Matrix Built Into `v1.5.0`
