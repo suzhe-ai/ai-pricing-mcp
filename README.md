@@ -170,7 +170,7 @@ docker run -i --rm suzhe-ai-pricing-mcp
 - [ChatGPT Pro 50X ($500/mo) Break-Even Benchmark](https://suzhe.ai/en/chatgpt-pro-50x)
 - [ReadTheDocs Open Documentation & Claude 5.6 Guide](https://suzhe-ai-docs.readthedocs.io/en/latest/claude-5-6-vs-gpt-6-3-astra/)
 - [ReadTheDocs RU White-Label Telegram Bot & Reseller API Guide](https://suzhe-ai-docs.readthedocs.io/en/latest/ru/white-label-agent-api-telegram-bot-2026/)
-- [ReadTheDocs FA White-Label Reseller API Iran Guide](https://suzhe-ai-docs.readthedocs.io/en/latest/fa/white-label-reseller-api-iran-2026/)
+- [RU / FA / EN White-Label Agent API & BEP20 Comparison](https://suzhe-ai.github.io/ai-subscription-billing-guide/ru-fa-en-whitelabel-agent-api-2026.html)
 - [Live 15-Minute AI Service Status Radar](https://suzhe.ai/en/ai-status)
 - [ChatGPT Plus / Pro 原号直充 — 苏哲AI 稳定运营 1 年（Plus ¥119 / Pro 10X ¥675 / Pro 20X ¥1,070 / Pro 50X ¥3,200 现货）](https://suzhe.ai/gpt?utm_source=github&utm_medium=mcp_readme&utm_campaign=claude56_day1)
 - [SuZhe AI 永久代理 API — ¥29.99 永久代理（Plus ¥115 / Pro 10X ¥650 / Pro 20X ¥1,050 / Pro 50X ¥3,150 · 独立免标发卡 API）](https://suzhe.ai/agent?utm_source=github&utm_medium=mcp_readme&utm_campaign=claude56_day1)
