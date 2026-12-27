@@ -4,9 +4,9 @@
   <img width="380" height="200" src="https://glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp/badge" alt="SuZhe AI Pricing & Status MCP server" />
 </a>
 
-**Free, Zero-Auth, Read-Only Remote Streamable HTTP & Local Stdio Model Context Protocol (MCP) Server** by [SuZhe AI](https://suzhe.ai/en/opensource) — merged into **[`public-apis/public-apis#10672`](https://github.com/public-apis/public-apis/pull/10672)** and listed on the Official MCP Registry ([`io.github.suzhe-ai/ai-pricing-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers?search=suzhe-ai)).
+**Free, Zero-Auth, Read-Only Remote Streamable HTTP & Local Stdio Model Context Protocol (MCP) Server** by [SuZhe AI](https://suzhe.ai/en/opensource) — merged into **[`public-apis/public-apis#10672`](https://github.com/public-apis/public-apis/pull/10672)** and listed on the Official MCP Registry ([`io.github.suzhe-ai/ai-pricing-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers?search=suzhe-ai)) for downstream indexing across **Glama**, **PulseMCP**, and **Smithery**.
 
-Provides structured **17-model LLM API pricing benchmarks** (featuring **Anthropic Claude Opus 5.6 & Sonnet 5.6 vs. OpenAI GPT-6.3 Astra**, Claude 5.5/Fable 5.2, and multi-provider API rate tables), exact **context-cliff & prompt-cache ROI math** (`>272K` 2x step-function cliff, `21.74%` Anthropic cache breakeven, `1.1x` US `inference_geo`), 15-minute live service health checks, live in-stock catalog lookup, and **all 28 verified AI API / CLI / billing error diagnostics** (including DeepSeek & upstream HTTP 529/503 overloaded, Claude 5.6 HTTP 400 validation errors, Cloudflare 1020, Stripe Pre-3DS2, and Codex CLI 429) directly inside **Claude Code**, **Cursor**, **Codex CLI**, **Windsurf**, **Antigravity**, **Smithery**, and **Glama**.
+Provides structured **17-model LLM API pricing benchmarks** (featuring **Anthropic Claude Opus 5.6 & Sonnet 5.6 vs. OpenAI GPT-6.3 Astra**, Claude 5.5/Fable 5.2, and multi-provider API rate tables), exact **context-cliff & prompt-cache ROI math** (`>272K` 2x step-function cliff, `21.74%` Anthropic cache breakeven, `1.1x` US `inference_geo`), 15-minute live service health checks, live in-stock catalog lookup, and **all 28 verified AI API / CLI / billing error diagnostics** (including DeepSeek & upstream HTTP 529/503 overloaded, Claude 5.6 HTTP 400 validation errors, Cloudflare 1020, Stripe Pre-3DS2, and Codex CLI 429) directly inside **Claude Code**, **Cursor**, **Codex CLI**, **Windsurf**, **Antigravity**, **Smithery**, **Glama**, and **PulseMCP**.
 
 ## Free, Zero-Auth, Read-Only Remote Streamable HTTP Endpoint
 
@@ -19,6 +19,7 @@ No API keys, no OAuth login, no third-party npm dependencies, and zero user logg
 | **Well-Known Glama Connector Metadata** | `https://suzhe.ai/.well-known/glama.json` |
 | **RFC 9728 Read-Only OAuth Discovery** | `https://suzhe.ai/.well-known/oauth-protected-resource` |
 | **Official MCP Registry Listing** | `https://registry.modelcontextprotocol.io/v0.1/servers?search=suzhe-ai` |
+| **Glama & PulseMCP Directory Sync** | `https://glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp` (synced from Official MCP Registry `io.github.suzhe-ai/ai-pricing-mcp` for Glama & PulseMCP) |
 | **`public-apis` Official Listing** | `https://github.com/public-apis/public-apis/pull/10672` |
 | **PyPI Stdio Package** | `https://pypi.org/project/suzhe-ai-pricing/` (`uvx suzhe-ai-pricing`) |
 
