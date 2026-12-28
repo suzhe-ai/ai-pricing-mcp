@@ -2,7 +2,7 @@
   "name": "@suzhe-ai/ai-pricing-mcp",
   "mcpName": "io.github.suzhe-ai/ai-pricing-mcp",
   "version": "1.5.0",
-  "description": "Free zero-auth read-only Model Context Protocol (MCP) server (remote Streamable HTTP + local stdio) for 17-model LLM API pricing (Claude Opus 5.6 / Sonnet 5.6 vs GPT-6.3 Astra), >272K context-cliff & 21.74% prompt-cache ROI math, live 15-min status, catalog stock, and 28 error diagnostics.",
+  "description": "Free zero-auth read-only Model Context Protocol (MCP) server (remote Streamable HTTP + local stdio) for 17-model LLM API pricing (Claude 5.6 vs GPT-6.3 Astra), >272K cliff & 21.74% cache ROI, Pro $100/$200/$500 API credits math, White-Label API (/agent), live status, and 28 error codes.",
   "type": "module",
   "bin": {
     "suzhe-ai-pricing-mcp": "./bin/server.mjs"
@@ -12,6 +12,7 @@
     "bin/",
     "server.json",
     "glama.json",
+    "CITATION.cff",
     "README.md",
     "smithery.yaml",
     "LICENSE"
@@ -46,6 +47,9 @@
     "error-codes",
     "codex",
     "status-monitor",
+    "pro-api-credits",
+    "white-label-api",
+    "citation-cff",
     "suzhe-ai"
   ],
   "author": "SuZhe AI (https://suzhe.ai)",

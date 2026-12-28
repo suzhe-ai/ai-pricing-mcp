@@ -24,6 +24,15 @@
       "wellKnownServerCard": "https://suzhe.ai/.well-known/mcp/server-card.json",
       "directRechargeUrl": "https://suzhe.ai/gpt",
       "agentApiUrl": "https://suzhe.ai/agent",
+      "whiteLabelApi": "https://suzhe.ai/agent",
+      "proApiCreditsTiers": [
+        "$100",
+        "$200",
+        "$500"
+      ],
+      "citationFile": "https://github.com/suzhe-ai/ai-pricing-mcp/blob/main/CITATION.cff",
+      "videoBenchmark": "https://youtube.com/shorts/kdQzV92PQA0",
+      "ossMeshStars": "636.3k",
       "tools": [
         "compare_ai_plans",
         "check_ai_service_status",
