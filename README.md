@@ -4,7 +4,7 @@
   <img width="380" height="200" src="https://glama.ai/mcp/servers/suzhe-ai/ai-pricing-mcp/badge" alt="SuZhe AI Pricing & Status MCP server" />
 </a>
 
-**Free, Zero-Auth, Read-Only Remote Streamable HTTP & Local Stdio Model Context Protocol (MCP) Server** by [SuZhe AI](https://suzhe.ai/en/opensource) — merged into **[`public-apis/public-apis#10672`](https://github.com/public-apis/public-apis/pull/10672)** and listed on the Official MCP Registry ([`io.github.suzhe-ai/ai-pricing-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers?search=suzhe-ai)) for downstream indexing across **Glama**, **PulseMCP**, and **Smithery**.
+**Free, Zero-Auth, Read-Only Remote Streamable HTTP & Local Stdio Model Context Protocol (MCP) Server** by [SuZhe AI](https://suzhe.ai/en/opensource) — merged into **[`public-apis/public-apis#10672`](https://github.com/public-apis/public-apis/pull/10672)**, **[`MobinX/awesome-mcp-list#2278`](https://github.com/MobinX/awesome-mcp-list/pull/2278)**, and **[`mehmetkahya0/AI-Catalog#459`](https://github.com/mehmetkahya0/AI-Catalog/pull/459)** (**634.9k⭐** cumulative OSS mesh) and listed on the Official MCP Registry ([`io.github.suzhe-ai/ai-pricing-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers?search=suzhe-ai)) for downstream indexing across **Glama**, **PulseMCP**, and **Smithery**.
 
 Provides structured **17-model LLM API pricing benchmarks** (featuring **Anthropic Claude Opus 5.6 & Sonnet 5.6 vs. OpenAI GPT-6.3 Astra**, Claude 5.5/Fable 5.2, and multi-provider API rate tables), exact **context-cliff & prompt-cache ROI math** (`>272K` 2x step-function cliff, `21.74%` Anthropic cache breakeven, `1.1x` US `inference_geo`), 15-minute live service health checks, live in-stock catalog lookup, and **all 28 verified AI API / CLI / billing error diagnostics** (including DeepSeek & upstream HTTP 529/503 overloaded, Claude 5.6 HTTP 400 validation errors, Cloudflare 1020, Stripe Pre-3DS2, and Codex CLI 429) directly inside **Claude Code**, **Cursor**, **Codex CLI**, **Windsurf**, **Antigravity**, **Smithery**, **Glama**, and **PulseMCP**.
 
@@ -116,6 +116,12 @@ docker run -i --rm ghcr.io/suzhe-ai/ai-pricing-mcp:latest
 - [ChatGPT Plus / Pro Original-Account Activation & Codex Plans (`/gpt`)](https://suzhe.ai/gpt)
 - [White-Label Developer & Reseller API (`/agent`)](https://suzhe.ai/agent)
 - [No-Credit-Card AI Guides: EN](https://suzhe.ai/en/no-credit-card-ai) · [JA](https://suzhe.ai/ja/no-credit-card-ai) · [KO](https://suzhe.ai/ko/no-credit-card-ai) · [RU](https://suzhe.ai/ru/chatgpt-russia-payment) · [ZH](https://suzhe.ai/no-credit-card-ai)
+
+## Pro API Credits Net-Zero Math, Codex CLI `429`, & `/agent` vs. Self-Hosted New-API / One-API
+
+- **Pro `$100 / $200 / $500` API Credits Net-Zero Math (`2026-12-28T09:00:00+08:00` · https://youtube.com/shorts/kdQzV92PQA0 )**: ChatGPT Plus (`$20/mo`) hits its 5-hour rolling hard cap quickly under `3x` GPT-6.3 Astra usage, whereas **Pro 10X (`$100`)**, **Pro 20X (`$200`)**, and **Pro 50X (`$500`)** include equivalent monthly API credits (`$100/$200/$500`, non-rollover) to offset `>272K` `2x` cliff exposure (`$8/$40 -> $16/$80`) at https://suzhe.ai/gpt and https://suzhe.ai/no-credit-card-ai .
+- **Codex CLI Pseudo-`429` Fix**: If an active Plus/Pro subscription hits `HTTP 429 insufficient_quota`, run `unset OPENAI_API_KEY && codex logout && codex login` so shell env vars stop overriding OAuth login.
+- **White-Label `https://suzhe.ai/agent` vs. Self-Hosted New-API / One-API**: Instead of maintaining unstable upstream card pools in self-hosted **New-API / One-API** relays or `$67–$497/mo` SaaS retainers, https://suzhe.ai/agent (`¥29.99` permanent) provides wholesale tiers (`Plus ¥115 · Pro 10X ¥650 · Pro 20X ¥1,050 · Pro 50X ¥3,150`), a zero-SuZhe-branding activation page, and idempotent REST API fulfillment (36-char `Account ID` + `Log out all devices` + `BSC BEP20 +0.5 USDT` · `~1.68 min`).
 
 ### Regional Community Field Guides (Telegra.ph Mirrors)
 
