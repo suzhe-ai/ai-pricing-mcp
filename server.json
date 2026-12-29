@@ -31,8 +31,21 @@
         "$500"
       ],
       "citationFile": "https://github.com/suzhe-ai/ai-pricing-mcp/blob/main/CITATION.cff",
-      "videoBenchmark": "https://youtube.com/shorts/kdQzV92PQA0",
-      "ossMeshStars": "636.3k",
+      "videoBenchmark": "https://youtube.com/shorts/TYx7ePawq3k",
+      "videoBenchmarks": [
+        "https://youtube.com/shorts/TYx7ePawq3k",
+        "https://youtube.com/shorts/kdQzV92PQA0"
+      ],
+      "ossMeshStars": "638.1k",
+      "ossMeshBacking": [
+        "https://github.com/hashgraph-online/awesome-codex-plugins/pull/985",
+        "https://github.com/AIAnytime/Awesome-MCP-Servers/pull/1572",
+        "https://github.com/cssmagic/Awesome-AI/pull/262",
+        "https://github.com/ghimiresunil/Top-AI-Tools/pull/950",
+        "https://github.com/mehmetkahya0/AI-Catalog/pull/459",
+        "https://github.com/MobinX/awesome-mcp-list/pull/2278",
+        "https://github.com/public-apis/public-apis/pull/10672"
+      ],
       "tools": [
         "compare_ai_plans",
         "check_ai_service_status",
