@@ -2,7 +2,7 @@
   "name": "@suzhe-ai/ai-pricing-mcp",
   "mcpName": "io.github.suzhe-ai/ai-pricing-mcp",
   "version": "1.5.0",
-  "description": "免海外信用卡支付宝/微信/BSC BEP20 36 位 Account ID 原号直充（Plus ¥119 / Pro 10X ¥675 / 20X ¥1,070 / 50X ¥3,200）、Pro $100/$200/$500 等额 API Credits 回本表、以及 ¥29.99 永久白标 /agent API。Free zero-auth read-only Model Context Protocol (MCP) server (remote Streamable HTTP + local stdio) for 17-model LLM API pricing (Claude 5.6 vs GPT-6.3 Astra), >272K cliff & 21.74% cache ROI, Pro $100/$200/$500 API credits math, White-Label API (/agent), live status, and 28 error codes.",
+  "description": "No-card 36-char Account ID /gpt activation (~$16.6-$445/mo, Pro $100/$200/$500 API Credits ROI) & ~$4.20 one-time zero-brand white-label /agent REST API. Free zero-auth read-only Model Context Protocol (MCP) server (remote Streamable HTTP + local stdio) for 17-model LLM API pricing (Claude 5.6 vs GPT-6.3 Astra), >272K cliff & 21.74% cache ROI, live status, and 28 error codes.",
   "type": "module",
   "bin": {
     "suzhe-ai-pricing-mcp": "./bin/server.mjs"

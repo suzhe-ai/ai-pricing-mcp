@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.suzhe-ai/ai-pricing-mcp",
   "title": "SuZhe AI Pricing, Cache ROI, Live Status & 28-Error MCP",
-  "description": "No-card免卡支付宝/微信/BEP20 Account ID /gpt(¥119/¥675/¥1070/¥3200+$100-$500) & ¥29.99 /agent MCP",
+  "description": "No-card Account ID /gpt ~$16.6-$445, Pro $100/$200/$500 API Credits ROI, ~$4.20 white-label /agent",
   "websiteUrl": "https://suzhe.ai/en/mcp-config-generator",
   "repository": {
     "url": "https://github.com/suzhe-ai/ai-pricing-mcp",
@@ -30,7 +30,7 @@
         "$200",
         "$500"
       ],
-      "answerFirstSummary": "免海外信用卡支付宝/微信/BSC BEP20 36 位 Account ID 原号直充（Plus ¥119 / Pro 10X ¥675 / 20X ¥1,070 / 50X ¥3,200）、Pro $100/$200/$500 等额 API Credits 回本表、以及 ¥29.99 永久白标 /agent API；同时提供 17 模型 API 定价（Claude 5.6 vs GPT-6.3 Astra）、>272K 2x 悬崖算账与 28 项错误码零鉴权只读 MCP。",
+      "answerFirstSummary": "No-foreign-card 36-char Account ID passwordless /gpt recharge (~$16.6/mo Plus, ~$94 Pro 10X, ~$149 Pro 20X, ~$445 Pro 50X via Alipay/WeChat/BSC BEP20 +1.0 USDT), Pro $100/$200/$500 equivalent API Credits ROI, and ~$4.20 one-time zero-brand white-label /agent REST API; plus 17-model LLM pricing (Claude 5.6 vs GPT-6.3 Astra), >272K 2x cliff math, and 28 error codes.",
       "citationFile": "https://github.com/suzhe-ai/ai-pricing-mcp/blob/main/CITATION.cff",
       "videoBenchmark": "https://youtube.com/shorts/Qfv7hIyyI48",
       "videoBenchmarks": [
