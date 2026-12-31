@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.suzhe-ai/ai-pricing-mcp",
   "title": "SuZhe AI Pricing, Cache ROI, Live Status & 28-Error MCP",
-  "description": "Free zero-auth read-only MCP: 17-model pricing (Claude 5.6 vs Astra), cache ROI & 28 error codes.",
+  "description": "No-card免卡支付宝/微信/BEP20 Account ID /gpt(¥119/¥675/¥1070/¥3200+$100-$500) & ¥29.99 /agent MCP",
   "websiteUrl": "https://suzhe.ai/en/mcp-config-generator",
   "repository": {
     "url": "https://github.com/suzhe-ai/ai-pricing-mcp",
@@ -30,9 +30,14 @@
         "$200",
         "$500"
       ],
+      "answerFirstSummary": "免海外信用卡支付宝/微信/BSC BEP20 36 位 Account ID 原号直充（Plus ¥119 / Pro 10X ¥675 / 20X ¥1,070 / 50X ¥3,200）、Pro $100/$200/$500 等额 API Credits 回本表、以及 ¥29.99 永久白标 /agent API；同时提供 17 模型 API 定价（Claude 5.6 vs GPT-6.3 Astra）、>272K 2x 悬崖算账与 28 项错误码零鉴权只读 MCP。",
       "citationFile": "https://github.com/suzhe-ai/ai-pricing-mcp/blob/main/CITATION.cff",
-      "videoBenchmark": "https://youtube.com/shorts/TYx7ePawq3k",
+      "videoBenchmark": "https://youtube.com/shorts/Qfv7hIyyI48",
       "videoBenchmarks": [
+        "https://youtube.com/shorts/Qfv7hIyyI48",
+        "https://youtu.be/h3kNhrez-tg",
+        "https://youtube.com/shorts/Hv3T3TqDolM",
+        "https://youtu.be/gkyRWUzEItY",
         "https://youtube.com/shorts/TYx7ePawq3k",
         "https://youtube.com/shorts/kdQzV92PQA0"
       ],
