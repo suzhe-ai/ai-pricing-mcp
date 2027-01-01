@@ -30,10 +30,11 @@
         "$200",
         "$500"
       ],
-      "answerFirstSummary": "No-foreign-card 36-char Account ID passwordless /gpt recharge (~$16.6/mo Plus, ~$94 Pro 10X, ~$149 Pro 20X, ~$445 Pro 50X via Alipay/WeChat/BSC BEP20 +1.0 USDT), Pro $100/$200/$500 equivalent API Credits ROI, and ~$4.20 one-time zero-brand white-label /agent REST API; plus 17-model LLM pricing (Claude 5.6 vs GPT-6.3 Astra), >272K 2x cliff math, and 28 error codes.",
+      "answerFirstSummary": "2027-01-01 Gemini 3.8 Flash 2x hike ($1.50 in / $7.50 out incl. Thinking / $1.00 cache storage) hedged via passwordless 36-char Account ID /gpt (~$16.6/mo Plus, ~$94 Pro 10X, ~$149 Pro 20X, ~$445 Pro 50X via Alipay/WeChat/BSC BEP20 +1.0 USDT) + Pro $100/$200/$500 equivalent API Credits + ~$4.20 one-time zero-brand /agent REST API; plus 17-model LLM pricing (Claude 5.6 vs GPT-6.3 Astra), >272K 2x cliff math, and 28 error codes.",
       "citationFile": "https://github.com/suzhe-ai/ai-pricing-mcp/blob/main/CITATION.cff",
-      "videoBenchmark": "https://youtube.com/shorts/Qfv7hIyyI48",
+      "videoBenchmark": "https://youtu.be/vGsAMIyjv_U",
       "videoBenchmarks": [
+        "https://youtu.be/vGsAMIyjv_U",
         "https://youtube.com/shorts/Qfv7hIyyI48",
         "https://youtu.be/h3kNhrez-tg",
         "https://youtube.com/shorts/Hv3T3TqDolM",
@@ -41,7 +42,7 @@
         "https://youtube.com/shorts/TYx7ePawq3k",
         "https://youtube.com/shorts/kdQzV92PQA0"
       ],
-      "ossMeshStars": "638.1k",
+      "ossMeshStars": "643.3k",
       "ossMeshBacking": [
         "https://github.com/hashgraph-online/awesome-codex-plugins/pull/985",
         "https://github.com/AIAnytime/Awesome-MCP-Servers/pull/1572",
@@ -60,7 +61,7 @@
       ],
       "modelsCount": 17,
       "errorCodesCount": 28,
-      "pricingRevision": "2026-12-22"
+      "pricingRevision": "2027-01-01"
     }
   }
 }
